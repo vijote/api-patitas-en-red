@@ -3,13 +3,20 @@ main = "build/index.js"
 compatibility_date = "2026-12-28"
 
 [build]
-command = "cargo install -q worker-build && worker-build --release"
+command = "cargo install -q \"worker-build@^0.7\" && worker-build --release"
 
 [observability]
 enabled = true
+
+[triggers]
+crons = ["0 * * * *"]
 
 [[d1_databases]]
 binding = "DB"
 database_name = "patitas-db"
 database_id = "9fc17794-88cf-4ab7-8832-54bd178ca79b" # Reemplazar con el id real (ver README)
 migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "patitas-images"
