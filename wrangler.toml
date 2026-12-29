@@ -1,0 +1,15 @@
+name = "patitas-en-red-api"
+main = "build/index.js"
+compatibility_date = "2026-12-28"
+
+[build]
+command = "cargo install -q worker-build && worker-build --release"
+
+[observability]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "patitas-db"
+database_id = "9fc17794-88cf-4ab7-8832-54bd178ca79b" # Reemplazar con el id real (ver README)
+migrations_dir = "migrations"
